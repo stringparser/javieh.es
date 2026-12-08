@@ -138,7 +138,8 @@ p + p {
   font-weight: 600;
 }
 
-.work .via {
+.work .via,
+.work .where {
   color: var(--muted);
 }
 
