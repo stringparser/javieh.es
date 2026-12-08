@@ -1,0 +1,181 @@
+:root {
+  --bg: #0e0f0d;
+  --ink: #d8d6cf;
+  --muted: #7c7a72;
+  --rule: #24251f;
+  --accent: #fbf36d;
+  --green: #8fd18a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+main {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 5rem 1.5rem 3rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #fff;
+}
+
+.cursor {
+  display: inline-block;
+  width: 0.6em;
+  height: 0.12em;
+  margin-left: 0.1em;
+  background: var(--accent);
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor {
+    animation: none;
+  }
+}
+
+.role {
+  margin: 0.5rem 0 0;
+  color: var(--muted);
+}
+
+h2 {
+  margin: 3.5rem 0 1rem;
+  font-size: inherit;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+h2::before {
+  content: '$ ';
+  color: var(--green);
+}
+
+p {
+  margin: 0;
+}
+
+p + p {
+  margin-top: 1rem;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.links a::before {
+  content: '[';
+  color: var(--muted);
+}
+
+.links a::after {
+  content: ']';
+  color: var(--muted);
+}
+
+.work {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.work li {
+  display: grid;
+  grid-template-columns: 6rem 1fr;
+  gap: 1rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px dashed var(--rule);
+}
+
+.when {
+  color: var(--muted);
+}
+
+.work strong {
+  color: #fff;
+  font-weight: 600;
+}
+
+.work .via {
+  color: var(--muted);
+}
+
+.work p {
+  color: var(--muted);
+}
+
+.work a {
+  color: inherit;
+  text-decoration: underline dotted;
+  text-decoration-color: var(--muted);
+  text-underline-offset: 0.25em;
+}
+
+.work a:hover {
+  color: var(--bg);
+  background: var(--accent);
+  text-decoration: none;
+}
+
+footer {
+  margin-top: 4rem;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+@media (max-width: 32rem) {
+  main {
+    padding-top: 3rem;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+  }
+
+  .work li {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
